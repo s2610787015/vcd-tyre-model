@@ -1,4 +1,5 @@
 # Table 2 coefficients for tyre formula -------------------------------
+# I refreshed my knowledge of Python dictionaries using: https://www.youtube.com/watch?v=rpsYzPv1HiQ&list=PLXkQphO-Xogs&index=2
 
 Fy_Coefficients = {
     "a1":-22.1,
@@ -41,6 +42,7 @@ C_Side_Force = 1.30
 C_Brake_Force = 1.65
 
 # Functions --------------------------------------------------------------
+# I refreshed my knowledge of Python functions using: https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLXkQphO-Xogs&index=1 
 
 # Function for wheel load Fz
 def cal_wheel_load(vehicle_mass, gravity):
@@ -60,14 +62,9 @@ def cal_peak_factor_D(wheel_load_kN, coefficients):
     return peak_factor_D
 
 
-D_Fy = cal_peak_factor_D(wheel_load_kN, Fy_Coefficients)
-D_Fx = cal_peak_factor_D(wheel_load_kN, Fx_Coefficients)
+D_Fy = cal_peak_factor_D(wheel_load_kN, Fy_Coefficients) # Stores the peak factor calculated with Fy coefficients
+D_Fx = cal_peak_factor_D(wheel_load_kN, Fx_Coefficients) # Stores the peak factor calculated with Fx coefficients
 
 
 
-print("Wheel load [N]:", wheel_load_kN)
-print("Wheel load [kN]::", wheel_load_kN)
-
-print("D_Fy =", D_Fy)
-print("D_Fx =", D_Fx)
 
