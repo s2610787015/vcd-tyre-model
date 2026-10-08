@@ -89,6 +89,17 @@ def cal_stiffness_factor_B_Fx(wheel_load_kN, coefficients, C_Brake_Force, D_Fx):
     return stiffness_factor_B_Fx
 B_Fx = cal_stiffness_factor_B_Fx(wheel_load_kN, Fx_Coefficients, C_Brake_Force, D_Fx)
 
+# Function for curvature factor E 
+def cal_curvature_factor_E(wheel_load_kN, coefficients):
+    curvature_factor_E = (
+        coefficients["a6"] * wheel_load_kN **2 + coefficients["a7"] * wheel_load_kN
+        + coefficients["a8"]
+    )
+    return curvature_factor_E
+
+E_Fy = cal_curvature_factor_E(wheel_load_kN, Fy_Coefficients)
+E_Fx = cal_curvature_factor_E(wheel_load_kN, Fx_Coefficients)
+
 
 
 
