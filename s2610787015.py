@@ -55,6 +55,7 @@ vehicle_mass = 1000
 gravity = 9.81
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
+kappa = 0.10 # Have to change that later -> more than just one value!!!
 
 # Functions --------------------------------------------------------------
 # I refreshed my knowledge of Python functions using: https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLXkQphO-Xogs&index=1 
@@ -80,7 +81,7 @@ def cal_peak_factor_D(wheel_load_kN, coefficients):
 D_Fy = cal_peak_factor_D(wheel_load_kN, Fy_Coefficients) # Stores the peak factor calculated with Fy coefficients
 D_Fx = cal_peak_factor_D(wheel_load_kN, Fx_Coefficients) # Stores the peak factor calculated with Fx coefficients
 
-# Function for stiffness factor B 
+# Function for stiffness factor B (Fx)
 def cal_stiffness_factor_B_Fx(wheel_load_kN, coefficients, C_Brake_Force, D_Fx):
     stiffness_factor_B_Fx = (
         (coefficients["a3"] * wheel_load_kN **2 + coefficients["a4"] * wheel_load_kN)
@@ -100,9 +101,14 @@ def cal_curvature_factor_E(wheel_load_kN, coefficients):
 E_Fy = cal_curvature_factor_E(wheel_load_kN, Fy_Coefficients)
 E_Fx = cal_curvature_factor_E(wheel_load_kN, Fx_Coefficients)
 
+# Function for phi (Fx)
+def cal_phi_Fx(kappa, E_Fx, B_Fx):
+    phi_Fx = (
+        (1 - E_Fx) * kappa + (E_Fx / B_Fx) * math.atan(B_Fx * kappa)
+    )
+    return phi_Fx
 
-
-
+phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx)
 
 
 
