@@ -49,13 +49,18 @@ Fx_Coefficients = {
     "a8":0.486
 }
 
+
+
 # Constants --------------------------------------------------------------
 
 vehicle_mass = 1000
 gravity = 9.81
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
-kappa = 0.10 # Have to change that later -> more than just one value!!!
+kappa = 10 # Have to change that later -> more than just one value!!!
+camber_angle_gamma = 0 # in °, have to change that later -> more than just one value!!!
+
+
 
 # Functions --------------------------------------------------------------
 # I refreshed my knowledge of Python functions using: https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLXkQphO-Xogs&index=1 
@@ -88,7 +93,18 @@ def cal_stiffness_factor_B_Fx(wheel_load_kN, coefficients, C_Brake_Force, D_Fx):
         / (C_Brake_Force * D_Fx * math.exp(coefficients["a5"] * wheel_load_kN))
     )
     return stiffness_factor_B_Fx
+
 B_Fx = cal_stiffness_factor_B_Fx(wheel_load_kN, Fx_Coefficients, C_Brake_Force, D_Fx)
+
+# Function for stiffness factor B (Fy)
+def cal_stiffness_factor_B_Fy(wheel_load_kN, coefficients, C_Side_Force, D_Fy, camber_angle_gamma):
+    stiffness_factor_B_Fy = (
+        ((coefficients["a3"] * math.sin(coefficients["a4"] * math.atan(coefficients["a5"] * wheel_load_kN)))
+        / (C_Side_Force * D_Fy)) * (1 - coefficients["a12"] * abs(camber_angle_gamma))
+    )
+    return stiffness_factor_B_Fy
+
+B_Fy = cal_stiffness_factor_B_Fy(wheel_load_kN, Fy_Coefficients, C_Side_Force, D_Fy, camber_angle_gamma)
 
 # Function for curvature factor E 
 def cal_curvature_factor_E(wheel_load_kN, coefficients):
@@ -109,6 +125,20 @@ def cal_phi_Fx(kappa, E_Fx, B_Fx):
     return phi_Fx
 
 phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx)
+
+# Function for brake force Fx
+def cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx):
+    brake_force_Fx = (
+        D_Fx * math.sin(C_Brake_Force * math.atan(B_Fx * phi_Fx))
+    )
+    return brake_force_Fx
+
+brake_force_Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx)
+
+
+print("Fx =", brake_force_Fx)
+
+
 
 
 
