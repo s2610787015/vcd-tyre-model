@@ -51,14 +51,15 @@ Fx_Coefficients = {
 
 
 
-# Constants --------------------------------------------------------------
+# Global variables --------------------------------------------------------
 
 vehicle_mass = 1000
 gravity = 9.81
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
-kappa = 10 # Have to change that later -> more than just one value!!!
-camber_angle_gamma = 0 # in °, have to change that later -> more than just one value!!!
+kappa = 100 # Have to change that later -> more than just one value!!!
+camber_angle_gamma = 0 # in deg, have to change that later -> more than just one value!!!
+slip_angle_alpha = 2 # in deg, have to change that later -> more than just one value!!!
 
 
 
@@ -135,8 +136,48 @@ def cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx):
 
 brake_force_Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx)
 
+# Function for horizontal shift delta Sh
+def cal_delta_sh(coefficients, camber_angle_gamma):
+    delta_sh = (
+        coefficients["a9"] * camber_angle_gamma
+    )
+    return delta_sh
 
-print("Fx =", brake_force_Fx)
+delta_sh = cal_delta_sh(Fy_Coefficients, camber_angle_gamma)
+
+# Function for vertical shift delta Sv
+def cal_delta_sv(coefficients, wheel_load_kN, camber_angle_gamma):
+    delta_sv = (
+        (coefficients["a10"] * wheel_load_kN**2 + coefficients["a11"] * wheel_load_kN)
+        * camber_angle_gamma
+    )
+    return delta_sv
+
+delta_sv = cal_delta_sv(Fy_Coefficients, wheel_load_kN, camber_angle_gamma)
+
+# Function for phi (Fy)
+def cal_phi_Fy(E_Fy, slip_angle_alpha, delta_sh, B_Fy):
+    phi_Fy = (
+        (1 - E_Fy) * (slip_angle_alpha + delta_sh)
+        + (E_Fy / B_Fy) * math.atan(B_Fy * (slip_angle_alpha + delta_sh))
+    )
+    return phi_Fy
+
+phi_Fy = cal_phi_Fy(E_Fy, slip_angle_alpha, delta_sh, B_Fy)
+
+# Function for side force Fy
+def cal_side_force_Fy(D_Fy, C_Side_Force, B_Fy, phi_Fy, delta_sv):
+    side_force_Fy = (
+        D_Fy * math.sin(C_Side_Force * math.atan(B_Fy * phi_Fy)) + delta_sv
+    )
+    return side_force_Fy
+
+side_force_Fy = cal_side_force_Fy(D_Fy, C_Side_Force, B_Fy, phi_Fy, delta_sv)
+
+
+
+
+
 
 
 
