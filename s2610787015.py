@@ -1,6 +1,6 @@
 # Libraries
 import math
-
+import numpy as np
 
 
 # Table 2 & 3 coefficients for tyre formula -------------------------------
@@ -57,13 +57,15 @@ vehicle_mass = 1000
 gravity = 9.81
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
-kappa = 100 # Have to change that later -> more than just one value!!!
+kappa_values = np.arange(0, 101, 1) # (start, stop, step) -> create all κ values
 camber_angle_gamma = 0 # in deg, have to change that later -> more than just one value!!!
 slip_angle_alpha = 2 # in deg, have to change that later -> more than just one value!!!
 
 
+Fx_values = [] # Create an empty list
 
-# Functions --------------------------------------------------------------
+
+# Functions ---------------------------------------------------------------
 # I refreshed my knowledge of Python functions using: https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLXkQphO-Xogs&index=1 
 
 # Function for wheel load Fz
@@ -125,7 +127,6 @@ def cal_phi_Fx(kappa, E_Fx, B_Fx):
     )
     return phi_Fx
 
-phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx)
 
 # Function for brake force Fx
 def cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx):
@@ -134,7 +135,16 @@ def cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx):
     )
     return brake_force_Fx
 
-brake_force_Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx)
+
+for kappa in kappa_values:
+    phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx) # Calculate phi_Fx
+    Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx, phi_Fx) # Calculate Fx
+    
+    # print(f"kappa = {kappa}, Fx = {Fx:.2f}")
+
+    Fx_values.append(Fx) # Store Fx value in the list
+
+
 
 # Function for horizontal shift delta Sh
 def cal_delta_sh(coefficients, camber_angle_gamma):
