@@ -1,10 +1,54 @@
 # Libraries
+
 import math
-import numpy as np
+import numpy as np # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=vRRifcvGCkA
+import matplotlib.pyplot as plt # Lecture materials from PRO2 (Bachelor’s degree)
+from scipy import constants # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=5KdA33S5-pk
+import argparse # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=88pl8TuuKz0
+
+
+# Parser
+
+#----
+# copy code: https://www.youtube.com/watch?v=88pl8TuuKz0
+
+# setup argument parser
+parser = argparse.ArgumentParser(
+    description="Tyre modelling according to Bakker et al. (1987)"
+)
+
+# command line argument for slip angle aplha in degree
+parser.add_argument(
+    "--slip",
+    type=float,
+    default=2,
+    help="Slip angle alpha in degree"
+)
+
+# command line argument for vehicle mass in kh
+parser.add_argument(
+    "--weight",
+    type=float,
+    default=1500,
+    help="Vehicle mass in kg"
+)
+
+# command line argument for friction coefficient mu
+parser.add_argument(
+    "--mu",
+    type=float,
+    default=0.2,
+    help="Friction coefficient"
+)
+
+args = parser.parse_args() # reads and stores command line arguments
+# end code
+#----
+
 
 
 # Table 2 & 3 coefficients for tyre formula -------------------------------
-# I refreshed my knowledge of Python dictionaries using: https://www.youtube.com/watch?v=rpsYzPv1HiQ&list=PLXkQphO-Xogs&index=2
+# Refreshed knowledge of Python dictionaries using: https://www.youtube.com/watch?v=rpsYzPv1HiQ&list=PLXkQphO-Xogs&index=2
 
 Fy_Coefficients = {
     "a1":-22.1,
@@ -53,16 +97,18 @@ Fx_Coefficients = {
 
 # Global variables --------------------------------------------------------
 
-vehicle_mass = 1000
-gravity = 9.81
+vehicle_mass = args.weight
+gravity = constants.g
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
-kappa_values = np.arange(0, 101, 1) # (start, stop, step) -> create all κ values
-camber_angle_gamma = 0 # in deg, have to change that later -> more than just one value!!!
-slip_angle_alpha = 2 # in deg, have to change that later -> more than just one value!!!
+kappa_values = np.arange(0, 101, 1) # (start, stop, step) -> create all κ values in % (0 - 100%)
+camber_angle_gamma = 0
+slip_angle_alpha = args.slip
+mu = args.mu
 
 
 Fx_values = [] # Create an empty list
+Fy_values = []
 
 
 # Functions ---------------------------------------------------------------
@@ -136,16 +182,6 @@ def cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx ,phi_Fx):
     return brake_force_Fx
 
 
-for kappa in kappa_values:
-    phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx) # Calculate phi_Fx
-    Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx, phi_Fx) # Calculate Fx
-    
-    # print(f"kappa = {kappa}, Fx = {Fx:.2f}")
-
-    Fx_values.append(Fx) # Store Fx value in the list
-
-
-
 # Function for horizontal shift delta Sh
 def cal_delta_sh(coefficients, camber_angle_gamma):
     delta_sh = (
@@ -185,8 +221,30 @@ def cal_side_force_Fy(D_Fy, C_Side_Force, B_Fy, phi_Fy, delta_sv):
 side_force_Fy = cal_side_force_Fy(D_Fy, C_Side_Force, B_Fy, phi_Fy, delta_sv)
 
 
+for kappa in kappa_values:
+    phi_Fx = cal_phi_Fx(kappa, E_Fx, B_Fx) # Calculate phi_Fx
+    brake_force_Fx = cal_brake_force_Fx(D_Fx, C_Brake_Force, B_Fx, phi_Fx) # Calculate Fx
+    
+    #print(f"kappa = {kappa}, Fx = {brake_force_Fx:.2f}")
+
+    Fx_values.append(brake_force_Fx) # Store Fx value in the list
+    Fy_values.append(side_force_Fy) # Store Fy value in the list
 
 
+#----
+# copy code
+# source: Lecture materials from PRO2 (Bachelor’s degree)
+plt.plot(kappa_values, Fx_values, label="Fx")
+plt.plot(kappa_values, Fy_values, label="Fy")
+
+plt.xlabel("Longitudinal Slip κ [%]")
+plt.ylabel("Force [N]")
+plt.grid(True)
+plt.legend()
+
+plt.show()
+# end code
+#----
 
 
 
