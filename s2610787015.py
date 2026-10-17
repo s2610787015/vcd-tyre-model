@@ -107,8 +107,8 @@ slip_angle_alpha = args.slip
 mu = args.mu
 
 
-Fx_values = [] # Create an empty list
-Fy_values = []
+Fx_values = [] # Create an empty list to plot Fx
+Fy_values = [] # Create an empty list to plot Fy
 
 
 # Functions ---------------------------------------------------------------
@@ -234,13 +234,14 @@ for kappa in kappa_values:
 #----
 # copy code
 # source: Lecture materials from PRO2 (Bachelor’s degree)
-plt.plot(kappa_values, Fx_values, label="Fx")
-plt.plot(kappa_values, Fy_values, label="Fy")
+plt.plot(kappa_values, Fx_values, label="Fx") # Draws the Fx curve with a legend label
+plt.plot(kappa_values, Fy_values, label="Fy") # Draws the Fy curve with a legend label
 
-plt.xlabel("Longitudinal Slip κ [%]")
-plt.ylabel("Force [N]")
-plt.grid(True)
-plt.legend()
+plt.xlabel("Longitudinal Slip Kappa in %")
+plt.ylabel("Force in N")
+
+plt.grid(True) # helps to read values from the plot
+plt.legend() # Creates a box with legend
 
 plt.show()
 # end code
