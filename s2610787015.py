@@ -1,13 +1,13 @@
 # Libraries
 
 import math
-import numpy as np # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=vRRifcvGCkA
-import matplotlib.pyplot as plt # Lecture materials from PRO2 (Bachelor’s degree)
-from scipy import constants # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=5KdA33S5-pk
-import argparse # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=88pl8TuuKz0
+import numpy as np                               # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=vRRifcvGCkA
+import matplotlib.pyplot as plt                  # Lecture materials from PRO2 (Bachelor’s degree)
+from scipy import constants                      # Refreshed knowledge of numby using: https://www.youtube.com/watch?v=5KdA33S5-pk
+import argparse                                  # Lets a user change parameters without editing the Python code!
 
 
-# Parser
+# Parser-----
 
 #----
 # copy code: https://www.youtube.com/watch?v=88pl8TuuKz0
@@ -20,8 +20,8 @@ parser = argparse.ArgumentParser(
 # command line argument for slip angle aplha in degree
 parser.add_argument(
     "--slip",
-    type=float,
-    default=2,
+    type=float,                                    # Converts the text to a floating-point number.
+    default=2,                                     # If the user doesn't specify anything
     help="Slip angle alpha in degree"
 )
 
@@ -41,13 +41,13 @@ parser.add_argument(
     help="Friction coefficient"
 )
 
-args = parser.parse_args() # reads and stores command line arguments
+args = parser.parse_args()                           # Reads and stores command line arguments
 # end code
 #----
 
 
 
-# Table 2 & 3 coefficients for tyre formula -------------------------------
+# Table 2 & 3 coefficients for tyre formula-----
 # Refreshed knowledge of Python dictionaries using: https://www.youtube.com/watch?v=rpsYzPv1HiQ&list=PLXkQphO-Xogs&index=2
 
 Fy_Coefficients = {
@@ -95,23 +95,23 @@ Fx_Coefficients = {
 
 
 
-# Global variables --------------------------------------------------------
+# Global variables-----
 
 vehicle_mass = args.weight
 gravity = constants.g
 C_Side_Force = 1.30
 C_Brake_Force = 1.65
-kappa_values = np.arange(0, 101, 1) # (start, stop, step) -> create all κ values in % (0 - 100%)
+kappa_values = np.arange(0, 101, 1)                             # (start, stop, step) -> create all κ values in % (0 - 100%)
 camber_angle_gamma = 0
 slip_angle_alpha = args.slip
 mu = args.mu
 
 
-Fx_values = [] # Create an empty list to plot Fx
-Fy_values = [] # Create an empty list to plot Fy
+Fx_values = []                                                  # Create an empty list to plot Fx
+Fy_values = []                                                  # Create an empty list to plot Fy
 
 
-# Functions ---------------------------------------------------------------
+# Functions-----
 # I refreshed my knowledge of Python functions using: https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLXkQphO-Xogs&index=1 
 
 # Function for wheel load Fz
@@ -121,7 +121,7 @@ def cal_wheel_load(vehicle_mass, gravity):
 
 wheel_load_N = cal_wheel_load(vehicle_mass, gravity)
 
-wheel_load_kN = wheel_load_N / 1000 # Table 2 expects Fz in kN
+wheel_load_kN = wheel_load_N / 1000                              # Table 2 expects Fz in kN
 
 # Function for peak factor D
 def cal_peak_factor_D(wheel_load_kN, coefficients):
@@ -132,8 +132,8 @@ def cal_peak_factor_D(wheel_load_kN, coefficients):
     return peak_factor_D
 
 
-D_Fy = cal_peak_factor_D(wheel_load_kN, Fy_Coefficients) # Stores the peak factor calculated with Fy coefficients
-D_Fx = cal_peak_factor_D(wheel_load_kN, Fx_Coefficients) # Stores the peak factor calculated with Fx coefficients
+D_Fy = cal_peak_factor_D(wheel_load_kN, Fy_Coefficients)         # Stores the peak factor calculated with Fy coefficients
+D_Fx = cal_peak_factor_D(wheel_load_kN, Fx_Coefficients)         # Stores the peak factor calculated with Fx coefficients
 
 # Function for stiffness factor B (Fx)
 def cal_stiffness_factor_B_Fx(wheel_load_kN, coefficients, C_Brake_Force, D_Fx):
@@ -227,21 +227,23 @@ for kappa in kappa_values:
     
     #print(f"kappa = {kappa}, Fx = {brake_force_Fx:.2f}")
 
-    Fx_values.append(brake_force_Fx) # Store Fx value in the list
-    Fy_values.append(side_force_Fy) # Store Fy value in the list
+    Fx_values.append(brake_force_Fx)                                       # Store Fx value in the list
+    Fy_values.append(side_force_Fy)                                        # Store Fy value in the list
 
+
+# matplotlib-----
 
 #----
 # copy code
 # source: Lecture materials from PRO2 (Bachelor’s degree)
-plt.plot(kappa_values, Fx_values, label="Fx") # Draws the Fx curve with a legend label
-plt.plot(kappa_values, Fy_values, label="Fy") # Draws the Fy curve with a legend label
+plt.plot(kappa_values, Fx_values, label="Fx")                              # Draws the Fx curve with a legend label
+plt.plot(kappa_values, Fy_values, label="Fy")                              # Draws the Fy curve with a legend label
 
 plt.xlabel("Longitudinal Slip Kappa in %")
 plt.ylabel("Force in N")
 
-plt.grid(True) # helps to read values from the plot
-plt.legend() # Creates a box with legend
+plt.grid(True)                                                             # Helps to read values from the plot
+plt.legend()                                                               # Creates a box with legend
 
 plt.show()
 # end code
