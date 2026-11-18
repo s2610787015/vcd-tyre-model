@@ -5,6 +5,11 @@ to Bakker, Nyborg and Pacejka (1987).
 This program calculates longitudinal brake force Fx
 and lateral side force Fy using the Magic Formula tyre
 model and plots both forces over longitudinal slip.
+
+Bakker, E., Nyborg, L., & Pacejka, H. B. (1987). Tyre Modelling 
+for Use in Vehicle Dynamics Studies. SAE Transactions, 96(2),
+190-204. Published by SAE International. Retrieved from: 
+https://www.jstor.org/stable/44470677
 """
 
 # Libraries
