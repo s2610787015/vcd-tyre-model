@@ -1,5 +1,6 @@
 """
-Tyre modelling according to Bakker et al. (1987).
+Tyre Modelling for Use in Vehicle Dynamics Studies according
+to Bakker, Nyborg and Pacejka (1987).
 
 This program calculates longitudinal brake force Fx
 and lateral side force Fy using the Magic Formula tyre
@@ -74,7 +75,7 @@ FY_COEFFICIENTS = {
     "a13":0.000
 }
 
-MZ_COEFFICIENTS = {
+MZ_COEFFICIENTS = {                                   # Included for completeness according to Tables 2 and 3
     "a1":-2.72,
     "a2":-2.28,
     "a3":-1.86,
@@ -180,7 +181,7 @@ e_fx = calc_curvature_factor_e(wheel_load_kn, FX_COEFFICIENTS)
 
 # Function for phi (Fx)
 def calc_phi_fx(kappa, e_fx, b_fx):
-    """Calculate intermediate variable phi for brake force Fx."""
+    """Calculate phi for brake force Fx."""
     phi_fx = (
         (1 - e_fx) * kappa + (e_fx / b_fx) * math.atan(b_fx * kappa)
     )
@@ -219,7 +220,7 @@ delta_sv = calc_delta_sv(FY_COEFFICIENTS, wheel_load_kn, camber_angle_gamma)
 
 # Function for phi (Fy)
 def calc_phi_fy(e_fy, slip_angle_alpha, delta_sh, b_fy):
-     """Calculate intermediate variable phi for side force Fy."""
+     """Calculate phi for side force Fy."""
      phi_fy = (
         (1 - e_fy) * (slip_angle_alpha + delta_sh)
         + (e_fy / b_fy) * math.atan(b_fy * (slip_angle_alpha + delta_sh))
