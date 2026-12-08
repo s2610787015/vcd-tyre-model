@@ -3,6 +3,7 @@
 Name: Samuel Christian Grüblbauer
 Student ID: s2610787015
 
+
 Description:
 This program calculates longitudinal brake force Fx
 and lateral side force Fy using the Magic Formula tyre
@@ -22,6 +23,13 @@ This is expected because, according to the provided Magic Formula
 equations, Fy depends only on the slip angle aplha. As alpha is kept
 constant during the simulation and kappa does not appear in the Fy
 equation, Fy remains constant while Fx changes with kappa.
+
+
+Call statements - Example Usage:
+python s2610787015.py
+python s2610787015.py --slip 5
+python s2610787015.py --weight 1800
+python s2610787015.py --slip 5 --weight 1800 --mu 0.2
 
 
 Reference:

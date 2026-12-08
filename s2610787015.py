@@ -269,6 +269,7 @@ plt.ylabel("Force in N")
 plt.grid(True)                                                             # Helps to read values from the plot
 plt.legend()                                                               # Creates a box with legend
 
+plt.savefig("force_plot.png", dpi=300)
 plt.show()
 # end code
 #----
